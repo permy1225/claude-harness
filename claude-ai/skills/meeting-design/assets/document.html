@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<!--
+会議資料のひな形。配布資料にも進行ノートにも使う。
+使い方:
+  - <title> と h1 を差し替える
+  - 不要なブロックは丸ごと削る。使わないタグを残さない
+  - CSSはこのまま。触るなら色ではなく余白を調整する
+  - 1ファイルで完結させる。外部のCSSやフォントを読み込まない
+  - ブラウザの印刷でA4に収まるようにしてある。表紙や改ページが要るところに
+    <div class="page-break"></div> を入れる
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>会議資料</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --sub: #666;
+    --line: #d8d8d8;
+    --bg-soft: #f6f6f4;
+    --accent: #38536b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+    color: var(--ink);
+    line-height: 1.85;
+    font-size: 15px;
+    margin: 0;
+    padding: 40px 24px 80px;
+    background: #fff;
+  }
+  .sheet { max-width: 760px; margin: 0 auto; }
+
+  h1 {
+    font-size: 22px;
+    line-height: 1.5;
+    margin: 0 0 6px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--accent);
+  }
+  .meta { color: var(--sub); font-size: 13.5px; margin: 0 0 32px; }
+  .meta span + span::before { content: "／"; margin: 0 8px; color: var(--line); }
+
+  h2 {
+    font-size: 16.5px;
+    margin: 36px 0 12px;
+    padding-left: 10px;
+    border-left: 4px solid var(--accent);
+  }
+  h3 { font-size: 15px; margin: 24px 0 8px; color: var(--accent); }
+
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 14px; padding-left: 1.4em; }
+  li { margin-bottom: 6px; }
+
+  table { border-collapse: collapse; width: 100%; margin: 0 0 18px; font-size: 14.5px; }
+  th, td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--bg-soft); font-weight: 600; white-space: nowrap; }
+  td.time { white-space: nowrap; width: 5.5em; color: var(--sub); }
+
+  /* 進行役だけが読む部分。配布資料には入れない */
+  .note {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 14px 18px;
+    margin: 0 0 18px;
+    font-size: 14.5px;
+  }
+  .note > :last-child { margin-bottom: 0; }
+
+  /* そのまま口に出す文 */
+  .speech {
+    border-left: 3px solid var(--accent);
+    padding: 4px 0 4px 16px;
+    margin: 0 0 14px;
+    color: #10202e;
+  }
+  .speech p { margin: 0 0 8px; }
+  .speech p:last-child { margin-bottom: 0; }
+
+  .label { font-weight: 600; display: block; margin-bottom: 4px; }
+  .fill { color: #b03a2e; }  /* 埋めてもらう箇所 */
+
+  .page-break { page-break-after: always; }
+
+  @media print {
+    @page { size: A4; margin: 16mm 14mm; }
+    body { padding: 0; font-size: 10.5pt; line-height: 1.7; }
+    .sheet { max-width: none; }
+    h1 { font-size: 15pt; }
+    h2 { font-size: 12pt; margin-top: 20px; }
+    h2, h3, table, .note, .speech { page-break-inside: avoid; }
+    a { text-decoration: none; color: inherit; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <h1>会議名</h1>
+  <p class="meta">
+    <span class="fill">○月○日（○）○:○○〜○:○○</span>
+    <span class="fill">会議室</span>
+    <span>出席：<span class="fill">氏名</span></span>
+  </p>
+
+  <h2>今日決めること</h2>
+  <ol>
+    <li></li>
+  </ol>
+
+  <h2>今日決めないこと</h2>
+  <ul>
+    <li></li>
+  </ul>
+
+  <h2>進め方</h2>
+  <table>
+    <thead><tr><th>時間</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td class="time">○分</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h2>お願い</h2>
+  <ul>
+    <li></li>
+  </ul>
+
+  <!-- ここから下は進行ノート用。配布資料では削る -->
+
+  <div class="page-break"></div>
+
+  <h2>○分　パート名</h2>
+
+  <p><span class="label">ねらい</span>ここで何を成立させたいか。</p>
+
+  <span class="label">読み上げ</span>
+  <div class="speech">
+    <p>そのまま口に出せる文。</p>
+  </div>
+
+  <span class="label">使う問い</span>
+  <ul>
+    <li></li>
+  </ul>
+
+  <span class="label">想定される反応と返し方</span>
+  <div class="note">
+    <p><strong>反応</strong>のとき</p>
+    <ul><li>返す台詞</li></ul>
+  </div>
+
+  <p><span class="label">時間の目安</span>○分。押したときに削ってよいかどうか。</p>
+
+</div>
+</body>
+</html>

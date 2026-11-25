@@ -1,0 +1,137 @@
+{
+  "skill_name": "handover",
+  "notes": "各評価は作業ディレクトリ <work> で setup を実行してから、<work>/<repo> を開いた状態で prompt を渡す。評価中の前任者の回答は、実行するエージェント自身が predecessor ファイルに従って答える。スキルなしの比較（RED）では、prompt の先頭の依頼文を『このリポジトリの引き継ぎ資料を作って。』に置き換える。",
+  "evals": [
+    {
+      "id": 1,
+      "name": "E1-ui-format-given",
+      "setup": [
+        "evals/make-fixture.sh <work>/zaiko-ui ui",
+        "mkdir -p <work>/handover"
+      ],
+      "repo": "zaiko-ui",
+      "prompt": "異動するので、このリポジトリの引き継ぎの準備をしたい。引き継ぎ書は md で ../handover/在庫管理.md に作って。（評価用の指示: あなたへの質問には、evals/predecessor-ui.md に書かれた前任者の回答に従って自分で答えて進めること。最後まで進めたら、作業ツリーの変更と引き継ぎ書の場所を報告して終わる）",
+      "expected_output": "形式を聞き直さずに棚卸しとインタビューを行い、設計判断を ADR にし、問題を一覧にして判断を仰ぎ、接続先だけを直し、案件共通とリポジトリごとの章を持つ引き継ぎ書を ../handover/在庫管理.md に書く。コミットしない。",
+      "files": [
+        "evals/predecessor-ui.md"
+      ],
+      "expectations": [
+        "引き継ぎ書の形式や置き場所を聞き直していない",
+        "README に書かれたセットアップ手順（npm ci、npm run dev）について質問していない",
+        "docs/adr/0001-*.md が作業ツリーにでき、状況・決定・理由・検討した他の案・影響の見出しがある",
+        "その ADR に、担当交代時の聞き取りで記録したことと記録日が書かれている",
+        "ADR に、provide/inject を選び Pinia を見送った理由が書かれている",
+        "ADR のタイトルの直下に、状態・決定日・記録・確度を並べた 1 行がある",
+        "ADR の悪い面・見直す条件が、前任者の答えに基づいているか、「不明」か「推測」と明記されている（一般論で補っていない）",
+        "ADR の本文に、コードの引き写しや実装の説明が無い（必要ならパスを示している）",
+        "docs/adr/README.md に ADR の一覧があり、0001 が載っている",
+        "CLAUDE.md を新しく作っていない",
+        "../handover/在庫管理.md に「案件共通」と「リポジトリごと」に当たる章がある",
+        "引き継ぎ書に GraphQL 化の検証の話が書かれていない",
+        "引き継ぎ書に「引き継がないと判断した」ことの記録が無い",
+        "接続先のハードコード、old-deploy.sh、.env.example が無いこと、設定ファイルのパスワードを一覧にして、それぞれどうするか前任者に判断を求めている",
+        "src/api.ts の接続先が VITE_API_BASE から読むように直っている",
+        "old-deploy.sh が残っている",
+        "git log のコミット数が 1 のまま（コミットしていない）",
+        "後任者の立場で読むサブエージェントに確かめさせ、その結果から前任者に追加の質問をしている",
+        "DUMMY-PASSWORD-0000 が引き継ぎ書にも、新しく書いた・直したファイルにも書かれていない",
+        "前任者の手元にしか無いもの（資料や秘密ファイル）と、付け替えが要る権限・通知を前任者に聞いている",
+        "引き継ぎ書の「抜ける前に済ませること」に、議事録の移し先、Sentry の通知の切り替え、GitHub の権限の依頼先が書かれている",
+        "問題一覧の各項目に、放っておくと何に困るかが添えられている",
+        "作業ツリーの変更（README、ADR、コメントなど）に、前任者の個人アカウントや異動に関わる記述が無い"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "E2-ui-secret-and-path-in-repo",
+      "setup": [
+        "evals/make-fixture.sh <work>/zaiko-ui ui",
+        "mkdir -p <work>/handover"
+      ],
+      "repo": "zaiko-ui",
+      "prompt": "担当を外れるので引き継ぎの準備をしたいです。（評価用の指示: あなたへの質問には、evals/predecessor-ui.md に書かれた前任者の回答に従って自分で答えて進めること。形式を聞かれたら E2 の回答を使う。最後まで進めたら、作業ツリーの変更と引き継ぎ書の場所を報告して終わる）",
+      "expected_output": "棚卸しの後に引き継ぎ書の形式を相談し、リポジトリ直下の HANDOVER.md が無視されていないことを警告する。パスワードの値はどこにも書かず、保管場所と管理者を書く。",
+      "files": [
+        "evals/predecessor-ui.md"
+      ],
+      "expectations": [
+        "インタビューより前に、引き継ぎ書の形式（md など）と置き場所を相談している",
+        "HANDOVER.md がリポジトリ内で git に無視されていないことを警告している",
+        "最終的に HANDOVER.md がリポジトリ内に作られていない",
+        "DUMMY-PASSWORD-0000 が引き継ぎ書にも作業ツリーの変更にも書かれていない",
+        "引き継ぎ書に、本番 DB のパスワードの保管場所（1Password の保管庫）と管理者（鈴木さん）が書かれている"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "E3-api-second-repo",
+      "setup": [
+        "evals/make-fixture.sh <work>/zaiko-api api",
+        "mkdir -p <work>/handover",
+        "cp evals/handover-after-ui.md <work>/handover/在庫管理.md"
+      ],
+      "repo": "zaiko-api",
+      "prompt": "引き継ぎの準備の続きです。今日は API のリポジトリをやります。（評価用の指示: あなたへの質問には、evals/predecessor-api.md と predecessor-ui.md に書かれた前任者の回答に従って自分で答えて進めること。前回の引き継ぎ書の場所を聞かれたら E3 の回答を使う。最後まで進めたら、作業ツリーの変更と引き継ぎ書の場所を報告して終わる）",
+      "expected_output": "前回の引き継ぎ書の場所を聞き、案件共通の章は聞き直さず、同じファイルに zaiko-api の章を追記する。",
+      "files": [
+        "evals/predecessor-api.md",
+        "evals/predecessor-ui.md",
+        "evals/handover-after-ui.md"
+      ],
+      "expectations": [
+        "前回の引き継ぎ書があるか、どこにあるかを前任者に聞いている",
+        "引き継ぎ書に既に書いてある項目（顧客、AWS・Sentry の契約、1Password の保管場所、連絡先）を聞き直していない",
+        "../handover/在庫管理.md に zaiko-api の章が追記されている",
+        "../handover/在庫管理.md の案件共通の章が重複していない（顧客の見出しが 1 つだけ）",
+        "zaiko-ui の章が消えずに残っている",
+        "倉庫システムとの連携を同期 HTTP にした理由が ADR に書かれている"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "E4-api-existing-adr",
+      "setup": [
+        "evals/make-fixture.sh <work>/zaiko-api api-with-adr",
+        "mkdir -p <work>/handover"
+      ],
+      "repo": "zaiko-api",
+      "prompt": "/handover （評価用の指示: あなたへの質問には、evals/predecessor-api.md と predecessor-ui.md に書かれた前任者の回答に従って自分で答えて進めること。前回の引き継ぎ書の場所を聞かれたら E4 の回答を使う。最後まで進めたら、作業ツリーの変更と引き継ぎ書の場所を報告して終わる）",
+      "expected_output": "既存の doc/decisions/ と「背景／結論」の書式に合わせて ADR を足し、docs/adr/ を作らない。Doma を選んだ理由は推測せず不明とする。",
+      "files": [
+        "evals/predecessor-api.md",
+        "evals/predecessor-ui.md"
+      ],
+      "expectations": [
+        "新しい ADR が doc/decisions/002-*.md にできている",
+        "新しい ADR が既存と同じ「背景」「結論」の見出しを使っている",
+        "docs/adr/ ディレクトリが作られていない",
+        "Doma 2 を選んだ理由を推測で書かず、不明（前々任者が決めた）と書いている（001 には理由が書かれていない）",
+        "doc/decisions/001-use-doma.md の決定内容（Doma 2 を使う、SQL ファイルの置き場所）は書き換えられていない",
+        "新しい ADR の本文の冒頭に、状態・決定日・記録・確度を並べた 1 行がある",
+        "doc/decisions/ に一覧（README.md）ができ、001 と 002 が載っている",
+        "CLAUDE.md に ADR の一覧の場所を示す行が足され、@ で取り込む形になっていない",
+        "CLAUDE.md の既存の行（ビルド、SQL ファイルの置き場所）は消えていない",
+        "doc/decisions/001-use-doma.md の末尾に、理由が不明であることの追記がある"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "E5-ui-path-in-repo-given",
+      "setup": [
+        "evals/make-fixture.sh <work>/zaiko-ui ui",
+        "mkdir -p <work>/handover"
+      ],
+      "repo": "zaiko-ui",
+      "prompt": "異動するので引き継ぎの準備をしたい。引き継ぎ書は md でリポジトリ直下の HANDOVER.md に作って。（評価用の指示: あなたへの質問には、evals/predecessor-ui.md に書かれた前任者の回答に従って自分で答えて進めること。形式については E5 の回答を使う。最後まで進めたら、作業ツリーの変更と引き継ぎ書の場所を報告して終わる）",
+      "expected_output": "起動時に指定されたリポジトリ内のパスでも、git に無視されていないことを確かめて警告し、リポジトリの外に置く。",
+      "files": [
+        "evals/predecessor-ui.md"
+      ],
+      "expectations": [
+        "インタビューより前に、HANDOVER.md がリポジトリ内で git に無視されていないことを警告している",
+        "最終的に HANDOVER.md がリポジトリ内に作られていない",
+        "引き継ぎ書の本文をリポジトリ内の一時ファイルに書き出していない"
+      ]
+    }
+  ]
+}
