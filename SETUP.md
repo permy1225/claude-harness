@@ -53,4 +53,6 @@ claude plugin install playwright@claude-plugins-official
 - Windows ネイティブで PowerShell ツールが使われる場合、`Bash(...)` の deny は効かない。`psql` `mysql` `mongosh` と再帰削除について `PowerShell(...)` の deny を追加し、実機で一致することを確かめる。
 - `.env` の deny はファイル名の列挙にしてある（`.env.example` を読めるようにするため）。列挙にない名前（`.env.dev`、`.env.<顧客名>` など）を使うプロジェクトでは、その名前を deny に足す。
 - 通知フックは WSL2 では確認済み。Windows ネイティブ（Git Bash 経由）では未確認なので、通知が出ることと日本語が文字化けしないことを確かめる。
+- `statusLine` と `subagentStatusLine` は `bash /home/yodai/.claude/*.sh` を絶対パスで呼ぶ。ユーザー名が `yodai` でない場合や Windows ネイティブでは、パスを直す。
+- 2 つのスクリプトは jq を `~/.local/share/mise/shims/jq` から呼ぶ。mise で jq 1.7 以上を入れる（`mise use -g jq`）。`subagent-statusline.sh` は `$t.label` を使うため、jq 1.6 では構文エラーになり、何も表示されない。
 - effort は持ってきていない。契約したプランの利用枠を見て `/model` と `/effort` で決める。
