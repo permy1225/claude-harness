@@ -35,7 +35,15 @@
       "Read(//**/secrets/**)",
       "Edit(//**/secrets/**)",
       "Read(~/.ssh/**)",
-      "Read(~/.aws/**)"
+      "Read(~/.aws/**)",
+      "PowerShell(psql *)",
+      "PowerShell(mysql *)",
+      "PowerShell(mongosh *)",
+      "PowerShell(git reset *)",
+      "PowerShell(git rebase *)",
+      "PowerShell(Remove-Item * -Recurse*)",
+      "PowerShell(rm * -Recurse*)",
+      "PowerShell(rm -r*)"
     ],
     "defaultMode": "auto"
   },
@@ -61,7 +69,7 @@
           {
             "type": "command",
             "shell": "bash",
-            "command": "p=/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe; [ -x \"$p\" ] || p=powershell.exe; \"$p\" -NoProfile -Command \"New-BurntToastNotification -Text 'Claude Code', 'ねぇ！ねぇねぇ！！'\""
+            "command": "p=pwsh.exe; command -v \"$p\" >/dev/null || { p=/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe; [ -x \"$p\" ] || p=powershell.exe; }; \"$p\" -NoProfile -ExecutionPolicy Bypass -Command \"New-BurntToastNotification -Text 'Claude Code', 'ねぇ！ねぇねぇ！！'\""
           }
         ]
       }
@@ -136,7 +144,6 @@
     ]
   },
   "enabledPlugins": {
-    "skill-creator@claude-plugins-official": true,
     "claude-code-setup@claude-plugins-official": true,
     "frontend-design@claude-plugins-official": true,
     "modern-web-guidance@claude-plugins-official": true,

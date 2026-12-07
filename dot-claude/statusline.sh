@@ -5,7 +5,9 @@
 
 # mise で入れた jq を絶対パスで呼ぶ。`command -v` は WSL だと
 # PATH 上の /mnt/c/... を探索して ~100ms かかるので使わない
+# Windows ネイティブ（Git Bash）では mise の shim が %LOCALAPPDATA%\mise\shims\jq.exe にある
 JQ="$HOME/.local/share/mise/shims/jq"
+[ -x "$JQ" ] || JQ="$HOME/AppData/Local/mise/shims/jq.exe"
 
 RESET=$'\033[0m'
 BOLD_BLUE=$'\033[1;34m'
@@ -21,7 +23,7 @@ BAR_WIDTH=10
 # jq は 1 回だけ呼び、必要な値を US (\x1f) 区切りでまとめて取り出す。
 # タブは IFS の「空白類」扱いで連続すると 1 つに潰れ、空フィールドで値がずれるため使わない
 IFS=$'\x1f' read -r cwd model effort pct added removed rl5 rl5_reset < <(
-  "$JQ" -r '[
+  "$JQ" -rb '[
     (.workspace.current_dir // .cwd // ""),
     (.model.display_name // ""),
     (.effort.level // ""),
@@ -33,6 +35,8 @@ IFS=$'\x1f' read -r cwd model effort pct added removed rl5 rl5_reset < <(
   ] | map(tostring) | join("\u001f")' 2>/dev/null
 )
 [ -z "$cwd" ] && cwd=$PWD
+# Windows ネイティブでは cwd が C:\... で渡されるので、~ に短縮できるよう POSIX パスに直す
+[[ $cwd == [A-Za-z]:* ]] && command -v cygpath >/dev/null && cwd=$(cygpath -u "$cwd")
 
 # 使用率 (0-100) → 色。dark-daltonized テーマに合わせ、赤/緑ではなく 青→黄→橙
 level_color() {

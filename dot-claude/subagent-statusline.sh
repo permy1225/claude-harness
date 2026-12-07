@@ -6,7 +6,11 @@
 # stdout: 1 行 1 JSON {"id": ..., "content": ...}
 # 全行を jq 1 プロセスで処理する（refresh tick ごとに呼ばれるため）
 
-exec "$HOME/.local/share/mise/shims/jq" -c '
+# Windows ネイティブ（Git Bash）では mise の shim が %LOCALAPPDATA%\mise\shims\jq.exe にある
+JQ="$HOME/.local/share/mise/shims/jq"
+[ -x "$JQ" ] || JQ="$HOME/AppData/Local/mise/shims/jq.exe"
+
+exec "$JQ" -bc '
   def esc(c): "\u001b[" + c + "m";
   def paint(c; s): esc(c) + s + esc("0");
 
