@@ -56,6 +56,6 @@ claude plugin install playwright@claude-plugins-official
 - Windows ネイティブで PowerShell ツールが使われる場合、`Bash(...)` の deny は効かないので、`psql` `mysql` `mongosh` `git reset` `git rebase` と再帰削除について `PowerShell(...)` の deny を入れてある。実機で一致することは未確認。
 - `.env` の deny はファイル名の列挙にしてある（`.env.example` を読めるようにするため）。列挙にない名前（`.env.dev`、`.env.<顧客名>` など）を使うプロジェクトでは、その名前を deny に足す。
 - 通知フックは `pwsh.exe` を優先し、無ければ Windows PowerShell 5.1 を呼ぶ。Windows PowerShell 5.1 では実行ポリシーで BurntToast を読み込めず、PowerShell 7 で入れたモジュールも既定では見えないため。実行ポリシーはシステム全体を変えず、呼び出しに `-ExecutionPolicy Bypass` を付けている。WSL2 と Windows ネイティブ（Git Bash 経由）の両方で実行できることを確認済み。
-- `statusLine` と `subagentStatusLine` は `bash /home/yodai/.claude/*.sh` を絶対パスで呼ぶ。ユーザー名が `yodai` でない場合はパスを直す。Windows ネイティブでは `bash C:/Users/yodai/.claude/*.sh` に直す。
-- 2 つのスクリプトは jq を mise の shim から呼ぶ（WSL2 は `~/.local/share/mise/shims/jq`、Windows ネイティブは `%LOCALAPPDATA%\mise\shims\jq.exe`）。`subagent-statusline.sh` は `$t.label` を使うため、jq 1.6 では構文エラーになり、何も表示されない。Windows 版 jq は改行を CRLF で出力するので、`-b` を付けて LF にしている。
+- `statusLine` は `bash /home/yodai/.claude/statusline.sh` を絶対パスで呼ぶ。ユーザー名が `yodai` でない場合はパスを直す。Windows ネイティブでは `bash C:/Users/yodai/.claude/statusline.sh` に直す。
+- `statusline.sh` は jq を mise の shim から呼ぶ（WSL2 は `~/.local/share/mise/shims/jq`、Windows ネイティブは `%LOCALAPPDATA%\mise\shims\jq.exe`）。Windows 版 jq は改行を CRLF で出力するので、`-b` を付けて LF にしている。
 - effort は持ってきていない。契約したプランの利用枠を見て `/model` と `/effort` で決める。

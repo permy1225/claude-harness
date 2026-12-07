@@ -79,10 +79,6 @@
     "type": "command",
     "command": "bash /home/yodai/.claude/statusline.sh"
   },
-  "subagentStatusLine": {
-    "type": "command",
-    "command": "bash /home/yodai/.claude/subagent-statusline.sh"
-  },
   "spinnerVerbs": {
     "mode": "replace",
     "verbs": [
