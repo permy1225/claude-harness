@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!--
+進行ノートのひな形。進行役だけが会議中に目で追う。出席者には渡らない。
+ほかのツールで作る場合も、項目の考え方は同じ。
+
+- 配布資料の「進め方」の各パートと対応していて、時間も一致している
+- 緊張している進行役が読み上げられるかどうかで、この資料の価値が決まる。
+  class="speech" には「目的を説明する」ではなく実際の台詞が入っている
+- <section class="part"> はパートの数だけある
+- 使わないブロックは残っていない
+- 1ファイルで完結していて、外部のCSSやフォントを読み込まない
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>進行ノート：会議名</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --sub: #666;
+    --line: #d8d8d8;
+    --bg-soft: #f6f6f4;
+    --accent: #38536b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+    color: var(--ink);
+    line-height: 1.85;
+    font-size: 15px;
+    margin: 0;
+    padding: 40px 24px 80px;
+    background: #fff;
+  }
+  .sheet { max-width: 760px; margin: 0 auto; }
+  h1 {
+    font-size: 22px;
+    line-height: 1.5;
+    margin: 0 0 6px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--accent);
+  }
+  .meta { color: var(--sub); font-size: 13.5px; margin: 0 0 32px; }
+  h2 {
+    font-size: 16.5px;
+    margin: 36px 0 12px;
+    padding-left: 10px;
+    border-left: 4px solid var(--accent);
+  }
+  h2 .clock { color: var(--sub); font-weight: normal; font-size: 14px; margin-left: 8px; }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 14px; padding-left: 1.4em; }
+  li { margin-bottom: 6px; }
+  /* 想定される反応と返し方 */
+  .note {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 14px 18px;
+    margin: 0 0 18px;
+    font-size: 14.5px;
+  }
+  .note > :last-child { margin-bottom: 0; }
+  /* そのまま口に出す文 */
+  .speech {
+    border-left: 3px solid var(--accent);
+    padding: 4px 0 4px 16px;
+    margin: 0 0 14px;
+    color: #10202e;
+  }
+  .speech p { margin: 0 0 8px; }
+  .speech p:last-child { margin-bottom: 0; }
+  .label { font-weight: 600; display: block; margin-bottom: 4px; }
+  .fill { color: #b03a2e; }  /* 埋めてもらう箇所 */
+  @media print {
+    @page { size: A4; margin: 16mm 14mm; }
+    body { padding: 0; font-size: 10.5pt; line-height: 1.7; }
+    .sheet { max-width: none; }
+    h1 { font-size: 15pt; }
+    h2 { font-size: 12pt; margin-top: 20px; }
+    h2, .note, .speech { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <h1>進行ノート：会議名</h1>
+  <p class="meta">進行役だけが持つ資料です。出席者には配りません。「読み上げ」はそのまま口に出せる形にしています。</p>
+
+  <!-- 仮定を置いた与件があれば、ここに書いてユーザーに直してもらう -->
+  <h2>前提</h2>
+  <ul>
+    <li></li>
+  </ul>
+
+  <!-- 印刷物、ホワイトボードや作業場の準備、記録役への依頼、事前アンケート回答の並べ方など -->
+  <h2>当日までの準備</h2>
+  <ul>
+    <li></li>
+  </ul>
+
+  <section class="part">
+    <!-- 時刻（開始からの経過でもよい）を入れると、進行役が押しているかを一目で判断できる -->
+    <h2>○分　パート名<span class="clock fill">○:○○〜○:○○</span></h2>
+
+    <!-- このパートで何を成立させたいか。なぜそれが必要かも一行で -->
+    <p><span class="label">ねらい</span></p>
+
+    <span class="label">読み上げ</span>
+    <div class="speech">
+      <p>そのまま口に出せる文。</p>
+    </div>
+
+    <!-- 3〜5個。references/questions.md から選び、その会議の固有名詞を入れて言い換える -->
+    <span class="label">使う問い</span>
+    <ul>
+      <li></li>
+    </ul>
+
+    <!-- 起きそうなことを2〜4件。返し方は台詞で書く。なぜそう返すのかの説明が要るなら一行 -->
+    <span class="label">想定される反応と返し方</span>
+    <div class="note">
+      <p><strong>反応</strong>のとき</p>
+      <ul><li>「返す台詞」</li></ul>
+    </div>
+
+    <!-- 押したときにこのパートを削ってよいかどうかも書く -->
+    <p><span class="label">時間の目安</span>○分。</p>
+  </section>
+
+  <h2>時間が押したときの削り方</h2>
+  <p><span class="label">削る順番</span></p>
+  <ol>
+    <li></li>
+  </ol>
+  <!-- 理由も添える。理由がないと、その場の判断で削られる -->
+  <p><span class="label">削ってはいけないもの</span></p>
+  <ul>
+    <li></li>
+  </ul>
+
+  <!-- 記録役がいる場合だけ。発言は要約せず本人の言葉で残す、など -->
+  <h2>記録役へのお願い</h2>
+  <ul>
+    <li></li>
+  </ul>
+
+  <h2>会議後にやること</h2>
+  <ul>
+    <li></li>
+  </ul>
+
+</div>
+</body>
+</html>
